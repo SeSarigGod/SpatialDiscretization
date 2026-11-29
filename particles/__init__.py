@@ -1,4 +1,4 @@
-__all__ = ["Particle", "Physics"]
+__all__ = ["particle.py", "physics.py"]
 
 
 def __getattr__(attr):

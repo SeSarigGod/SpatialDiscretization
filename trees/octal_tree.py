@@ -1,10 +1,10 @@
 from typing import Any
 
 import numpy as np
-from utils.Vector import Vector3float128
-from particles.Particle import Particle  # type: ignore[unused-imports]
+from utils.vectors import Vector3float128
+from particles.particle import Particle  # type: ignore[unused-imports]
 
-from OctalNode import OctalNode
+from octal_node import OctalNode
 
 
 class OctalTree:

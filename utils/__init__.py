@@ -1,4 +1,4 @@
-__all__ = ["utils", "Vector"]
+__all__ = ["type_aliases", "utils", "vectors.py"]
 
 
 def __getattr__(attr):

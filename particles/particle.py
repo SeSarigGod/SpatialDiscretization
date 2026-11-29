@@ -1,6 +1,6 @@
 from typing import ClassVar, Final
 import numpy as np
-from utils.Vector import Vector4float128, Momentum4float128
+from utils.vectors import Vector4float128, Momentum4float128
 
 
 class Particle:

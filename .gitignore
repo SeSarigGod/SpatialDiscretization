@@ -44,8 +44,7 @@ __pycache__/
 *$py.class
 *.so
 .Python
-testing.py
-temp.py
+temp*
 build/
 develop-eggs/
 dist/

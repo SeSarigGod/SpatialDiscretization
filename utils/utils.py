@@ -1,7 +1,4 @@
 from collections.abc import Sequence
-import numpy as np
-
-type ScalarNumberType = bool | int | float | complex | np.bool | np.integer | np.floating | np.complexfloating
 
 
 def str_consists(test_str: str, comp_str: Sequence[str] | str) -> bool:

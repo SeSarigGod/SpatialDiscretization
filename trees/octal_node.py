@@ -1,6 +1,6 @@
 from typing import Literal, ClassVar, Any
 import numpy as np
-from utils.Vector import Vector3float128
+from utils.vectors import Vector3float128
 
 type octal_pos_binary = Literal[-1, 1]
 type octal_pos_none = Literal[0]

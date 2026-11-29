@@ -1,19 +1,25 @@
-from typing import override, Literal
+from typing import *
+from utils.type_aliases import *
 
-import numpy as np
 from vector import VectorNumpy2D, VectorNumpy3D, VectorNumpy4D, MomentumNumpy2D, MomentumNumpy3D, MomentumNumpy4D
-from utils.utils import ScalarNumberType
+import numpy as np
 
 
-# noinspection DuplicatedCode
-class Vector2[Tx: ScalarNumberType, Ty: ScalarNumberType](VectorNumpy2D):
+# noinspection DuplicatedCode,overloads
+class Vector2[Tx: ScalarType, Ty: ScalarType](VectorNumpy2D):
     """
     A 2-dimensional generic vector class.
     """
 
+    @overload
+    def __new__(cls, x: Tx, y: Ty) -> Vector2[Tx, Ty]: ...
+    @overload
+    def __new__(cls, values: tuple[Tx, Ty]) -> Vector2[Tx, Ty]: ...
+    @overload
+    def __new__(cls, vector: VectorNumpy2D | np.ndarray[tuple[int, int] | tuple[int], ScalarDType]) -> Vector2[Tx, Ty]: ...
 
     # noinspection bad-return
-    def __new__(cls, x: VectorNumpy2D | np.ndarray | tuple[Tx, Ty] | Tx, y: Ty) -> Vector2[Tx, Ty]:
+    def __new__(cls, x: VectorNumpy2D | np.ndarray[tuple[int, int] | tuple[int], ScalarDType] | tuple[Tx, Ty] | Tx, y: Ty) -> Vector2[Tx, Ty]:
         """
         Creates a new generic :py:class:`Vector2` instance with the given components.
         :param x: x-component.
@@ -86,15 +92,22 @@ class Vector2[Tx: ScalarNumberType, Ty: ScalarNumberType](VectorNumpy2D):
         return self.x, self.y
 
 
-# noinspection DuplicatedCode
+# noinspection DuplicatedCode,overloads,bad-assignment
 class Vector2int(Vector2[*tuple[int, int]]):
     """
     A 2-dimensional integer vector class.
     Equivalent to :py:class:`Vector2[int, int]`.
     """
 
+    @overload
+    def __new__(cls, x: int = 0, y: int = 0) -> Vector2int: ...
+    @overload
+    def __new__(cls, values: tuple[int, int] = (0, 0)) -> Vector2int: ...
+    @overload
+    def __new__(cls, vector: VectorNumpy2D | np.ndarray[tuple[int, int] | tuple[int], IntDType] = np.array((0, 0), dtype=integer)) -> Vector2int: ...
+
     # noinspection bad-return
-    def __new__(cls, x: VectorNumpy2D | np.ndarray | tuple[int, int] | int = 0, y: int = 0) -> Vector2int:
+    def __new__(cls, x: VectorNumpy2D | np.ndarray[tuple[int, int] | tuple[int], IntDType] | tuple[int, int] | int = 0, y: int = 0) -> Vector2int:
         """
         Creates a new :py:class:`Vector2int` instance with the given components.
         :param x: x-component.
@@ -104,32 +117,46 @@ class Vector2int(Vector2[*tuple[int, int]]):
         return super().__new__(cls, x, y)
 
 
-# noinspection DuplicatedCode
-class Vector2float(Vector2[*tuple[float, float]]):
+# noinspection DuplicatedCode,overloads
+class Vector2float(Vector2[*tuple[FloatType, FloatType]]):
     """
     A 2-dimensional float vector class.
-    Equivalent to :py:class:`Vector2[float, float]`.
+    Equivalent to :py:class:`Vector2[FloatType, FloatType]`.
     """
 
+    @overload
+    def __new__(cls, x: FloatType = 0.0, y: FloatType = 0.0) -> Vector2float: ...
+    @overload
+    def __new__(cls, values: tuple[FloatType, FloatType] = (0.0, 0.0)) -> Vector2float: ...
+    @overload
+    def __new__(cls, vector: VectorNumpy2D | np.ndarray[tuple[int, int] | tuple[int], FloatDType] = np.array((0., 0.), dtype=floating)) -> Vector2float: ...
+
     # noinspection bad-return
-    def __new__(cls, x: VectorNumpy2D | np.ndarray | tuple[float, float] | float = 0.0, y: float = 0.0) -> Vector2float:
+    def __new__(cls, x: VectorNumpy2D | np.ndarray[tuple[int, int] | tuple[int], FloatDType] | tuple[FloatType, FloatType] | FloatType = 0.0, y: FloatType = 0.0) -> Vector2float:
         """
         Creates a new :py:class:`Vector2float` instance with the given components.
         :param x: x-component.
         :param y: y-component.
-        :returns: :py:class:`Vector2float` === :py:class:`Vector2[float, float]`.
+        :returns: :py:class:`Vector2float` === :py:class:`Vector2[FloatType, FloatType]`.
         """
         return super().__new__(cls, x, y)
 
 
-# noinspection DuplicatedCode
-class Vector3[Tx: ScalarNumberType, Ty: ScalarNumberType, Tz: ScalarNumberType](VectorNumpy3D):
+# noinspection DuplicatedCode,overloads
+class Vector3[Tx: ScalarType, Ty: ScalarType, Tz: ScalarType](VectorNumpy3D):
     """
     A 3-dimensional generic vector class.
     """
 
+    @overload
+    def __new__(cls, x: Tx, y: Ty, z: Tz) -> Vector3[Tx, Ty, Tz]: ...
+    @overload
+    def __new__(cls, values: tuple[Tx, Ty, Tz]) -> Vector3[Tx, Ty, Tz]: ...
+    @overload
+    def __new__(cls, vector: VectorNumpy3D | np.ndarray[tuple[int, int] | tuple[int], ScalarDType]) -> Vector3[Tx, Ty, Tz]: ...
+
     # noinspection bad-return
-    def __new__(cls, x: VectorNumpy3D | np.ndarray | tuple[Tx, Ty, Tz] | Tx, y: Ty | None = None, z: Tz | None = None) -> Vector3[Tx, Ty, Tz]:
+    def __new__(cls, x: VectorNumpy3D | np.ndarray[tuple[int, int] | tuple[int], ScalarDType] | tuple[Tx, Ty, Tz] | Tx, y: Ty | None = None, z: Tz | None = None) -> Vector3[Tx, Ty, Tz]:
         """
         Creates a new generic :py:class:`Vector3` instance with the given components.
         :param x: x-component.
@@ -266,15 +293,22 @@ class Vector3[Tx: ScalarNumberType, Ty: ScalarNumberType, Tz: ScalarNumberType](
         return self.x, self.y, self.z
 
 
-# noinspection DuplicatedCode
+# noinspection DuplicatedCode,overloads,bad-assignment
 class Vector3int(Vector3[*tuple[int, int, int]]):
     """
     A 3-dimensional integer vector class.
     Equivalent to :py:class:`Vector3[int, int, int]`.
     """
 
+    @overload
+    def __new__(cls, x: int = 0, y: int = 0, z: int = 0) -> Vector3int: ...
+    @overload
+    def __new__(cls, values: tuple[int, int, int] = (0, 0, 0)) -> Vector3int: ...
+    @overload
+    def __new__(cls, vector: VectorNumpy3D | np.ndarray[tuple[int, int] | tuple[int], IntDType] = np.array((0, 0, 0), dtype=integer)) -> Vector3int: ...
+
     # noinspection bad-return
-    def __new__(cls, x: VectorNumpy3D | np.ndarray | tuple[int, int, int] | int = 0, y: int = 0, z: int = 0) -> Vector3int:
+    def __new__(cls, x: VectorNumpy3D | np.ndarray[tuple[int, int] | tuple[int], IntDType] | tuple[int, int, int] | int = 0, y: int = 0, z: int = 0) -> Vector3int:
         """
         Creates a new :py:class:`Vector3int` instance with the given components.
 
@@ -287,15 +321,22 @@ class Vector3int(Vector3[*tuple[int, int, int]]):
         return super().__new__(cls, x, y, z)
 
 
-# noinspection DuplicatedCode
-class Vector3float(Vector3[*tuple[float, float, float]]):
+# noinspection DuplicatedCode,overloads
+class Vector3float(Vector3[*tuple[FloatType, FloatType, FloatType]]):
     """
     A 3-dimensional float vector class.
-    Equivalent to :py:class:`Vector3[float, float, float]`.
+    Equivalent to :py:class:`Vector3[FloatType, FloatType, FloatType]`.
     """
 
+    @overload
+    def __new__(cls, x: FloatType = 0.0, y: FloatType = 0.0, z: FloatType = 0.0) -> Vector3float: ...
+    @overload
+    def __new__(cls, values: tuple[FloatType, FloatType, FloatType] = (0.0, 0.0, 0.0)) -> Vector3float: ...
+    @overload
+    def __new__(cls, vector: VectorNumpy3D | np.ndarray[tuple[int, int] | tuple[int], FloatDType] = np.array((0., 0., 0.), dtype=floating)) -> Vector3float: ...
+
     # noinspection bad-return
-    def __new__(cls, x: VectorNumpy3D | np.ndarray | tuple[float, float, float] | float = 0.0, y: float = 0.0, z: float = 0.0) -> Vector3float:
+    def __new__(cls, x: VectorNumpy3D | np.ndarray[tuple[int, int] | tuple[int], FloatDType] | tuple[FloatType, FloatType, FloatType] | FloatType = 0.0, y: FloatType = 0.0, z: FloatType = 0.0) -> Vector3float:
         """
         Creates a new :py:class:`Vector3float` instance with the given components.
 
@@ -303,20 +344,27 @@ class Vector3float(Vector3[*tuple[float, float, float]]):
         :param x: x-component.
         :param y: y-component.
         :param z: z-component.
-        :returns: :py:class:`Vector3float` === :py:class:`Vector3[float, float, float]`.
+        :returns: :py:class:`Vector3float` === :py:class:`Vector3[FloatType, FloatType, FloatType]`.
         """
         return super().__new__(cls, x, y, z)
 
 
-# noinspection DuplicatedCode
+# noinspection DuplicatedCode,overloads
 class Vector3float128(Vector3[*tuple[np.float128, np.float128, np.float128]]):
     """
     A 3-dimensional :py:class:`numpy.float128` vector class.
     Equivalent to :py:class:`Vector3[np.float128, np.float128, np.float128]`.
     """
 
+    @overload
+    def __new__(cls, x: FloatType = float128(0.0), y: FloatType = float128(0.0), z: FloatType = float128(0.0)) -> Vector3float128: ...
+    @overload
+    def __new__(cls, values: tuple[FloatType, FloatType, FloatType] = (float128(0.0), float128(0.0), float128(0.0))) -> Vector3float128: ...
+    @overload
+    def __new__(cls, vector: VectorNumpy3D | np.ndarray[tuple[int, int] | tuple[int], FloatDType] = np.array((0., 0., 0.), dtype=float128)) -> Vector3float128: ...
+
     # noinspection bad-return
-    def __new__(cls, x: VectorNumpy3D | np.ndarray[tuple[int], np.dtype[np.float128 | np.float64]] | tuple[np.float128, np.float128, np.float128] | np.float128 | float = np.float128(0.0), y: np.float128 = np.float128(0.0), z: np.float128 = np.float128(0.0)) -> Vector3float128:
+    def __new__(cls, x: VectorNumpy3D | np.ndarray[tuple[int, int] | tuple[int], FloatDType] | tuple[FloatType, FloatType, FloatType] | FloatType = float128(0.0), y: FloatType = float128(0.0), z: FloatType = float128(0.0)) -> Vector3float128:
         """
         Creates a new :py:class:`Vector3float128` instance with the given components.
 
@@ -324,37 +372,44 @@ class Vector3float128(Vector3[*tuple[np.float128, np.float128, np.float128]]):
         :param x: x-component.
         :param y: y-component.
         :param z: z-component.
-        :returns: :py:class:`Vector3float128` === :py:class:`Vector3[np.float128, np.float128, np.float128]`.
+        :returns: :py:class:`Vector3float128` === :py:class:`Vector3[float128, float128, float128]`.
         """
-        if isinstance(x, float):
-            x = np.float128(x)
-            if isinstance(y, float): y = np.float128(y)
-            if isinstance(z, float): z = np.float128(z)
+        if not isinstance(x, float128):
+            x = float128(x)
+            if not isinstance(y, float128): y = float128(y)
+            if not isinstance(z, float128): z = float128(z)
         if isinstance(x, tuple):
-            _x0 = np.float128(x[0]) if isinstance(x[0], float) else x[0]
-            _x1 = np.float128(x[1]) if isinstance(x[1], float) else x[1]
-            _x2 = np.float128(x[2]) if isinstance(x[2], float) else x[2]
+            _x0 = x[0] if isinstance(x[0], float128) else float128(x[0])
+            _x1 = x[1] if isinstance(x[1], float128) else float128(x[1])
+            _x2 = x[2] if isinstance(x[2], float128) else float128(x[2])
             x = (_x0, _x1, _x2)
         if isinstance(x, np.ndarray):
             if x.dtype.fields:
                 new_dtype = []
                 for name in x.dtype.fields:  # type: ignore[pycharm:not-iterable]
-                    new_dtype.append((name, np.float128))
+                    new_dtype.append((name, float128))
                 x = x.astype(dtype=new_dtype, copy=False)
             else:
-                if not np.isdtype(x.dtype, np.float128):
-                    x = x.astype(dtype=np.float128, copy=False)
+                if not np.isdtype(x.dtype, float128):
+                    x = x.astype(dtype=float128, copy=False)
         return super().__new__(cls, x, y, z)
 
 
-# noinspection DuplicatedCode,unresolved-references
-class Vector4[Tx: ScalarNumberType, Ty: ScalarNumberType, Tz: ScalarNumberType, Tt: ScalarNumberType](VectorNumpy4D):
+# noinspection DuplicatedCode,overloads,unresolved-references
+class Vector4[Tx: ScalarType, Ty: ScalarType, Tz: ScalarType, Tt: ScalarType](VectorNumpy4D):
     """
     A 4-dimensional generic vector class.
     """
 
+    @overload
+    def __new__(cls, x: Tx, y: Ty, z: Tz, t: Tt, /, proper: bool = False) -> Vector4[Tx, Ty, Tz, Tt]: ...
+    @overload
+    def __new__(cls, values: tuple[Tx, Ty, Tz, Tt], /, proper: bool = False) -> Vector4[Tx, Ty, Tz, Tt]: ...
+    @overload
+    def __new__(cls, vector: VectorNumpy4D | np.ndarray[tuple[int, int] | tuple[int], ScalarDType], /, proper: bool = False) -> Vector4[Tx, Ty, Tz, Tt]: ...
+
     # noinspection bad-return
-    def __new__(cls, x: VectorNumpy4D | np.ndarray | tuple[Tx, Ty, Tz, Tt] | Tx, y: Ty, z: Tz, t: Tt, /, proper: bool = False) -> Vector4[Tx, Ty, Tz, Tt]:
+    def __new__(cls, x: VectorNumpy4D | np.ndarray[tuple[int, int] | tuple[int], ScalarDType] | tuple[Tx, Ty, Tz, Tt] | Tx, y: Ty, z: Tz, t: Tt, /, proper: bool = False) -> Vector4[Tx, Ty, Tz, Tt]:
         """
         | Creates a new generic :py:class:`Vector4` instance with the given components.
         | --------------------------------------------------------------------------------------------------------------
@@ -582,15 +637,22 @@ class Vector4[Tx: ScalarNumberType, Ty: ScalarNumberType, Tz: ScalarNumberType, 
         return self.x, self.y, self.z
 
 
-# noinspection DuplicatedCode
+# noinspection DuplicatedCode,overloads,bad-assignment
 class Vector4int(Vector4[*tuple[int, int, int, int]]):
     """
     A 4-dimensional integer vector class.
     Equivalent to :py:class:`Vector4[int, int, int, int]`.
     """
 
+    @overload
+    def __new__(cls, x: int = 0, y: int = 0, z: int = 0, t: int = 0, /, proper: bool = False) -> Vector4int: ...
+    @overload
+    def __new__(cls, values: tuple[int, int, int, int] = (0, 0, 0, 0), /, proper: bool = False) -> Vector4int: ...
+    @overload
+    def __new__(cls, vector: VectorNumpy4D | np.ndarray[tuple[int, int] | tuple[int], IntDType] = np.array((0, 0, 0, 0), dtype=integer), /, proper: bool = False) -> Vector4int: ...
+
     # noinspection bad-return
-    def __new__(cls, x: VectorNumpy4D | np.ndarray | tuple[int, int, int, int] | int = 0, y: int = 0, z: int = 0, t: int = 0, /, proper: bool = False) -> Vector4int:
+    def __new__(cls, x: VectorNumpy4D | np.ndarray[tuple[int, int] | tuple[int], IntDType] | tuple[int, int, int, int] | int = 0, y: int = 0, z: int = 0, t: int = 0, /, proper: bool = False) -> Vector4int:
         """
         Creates a new :py:class:`Vector4int` instance with the given components.
 
@@ -604,15 +666,22 @@ class Vector4int(Vector4[*tuple[int, int, int, int]]):
         return super().__new__(cls, x, y, z, t, proper=proper)
 
 
-# noinspection DuplicatedCode
-class Vector4float(Vector4[*tuple[float, float, float, float]]):
+# noinspection DuplicatedCode,overloads
+class Vector4float(Vector4[*tuple[FloatType, FloatType, FloatType, FloatType]]):
     """
     A 4-dimensional float vector class.
-    Equivalent to :py:class:`Vector4[float, float, float, float]`.
+    Equivalent to :py:class:`Vector4[FloatType, FloatType, FloatType, FloatType]`.
     """
 
+    @overload
+    def __new__(cls, x: FloatType = 0.0, y: FloatType = 0.0, z: FloatType = 0.0, t: FloatType = 0.0, /, proper: bool = False) -> Vector4float: ...
+    @overload
+    def __new__(cls, values: tuple[FloatType, FloatType, FloatType, FloatType] = (0.0, 0.0, 0.0, 0.0), /, proper: bool = False) -> Vector4float: ...
+    @overload
+    def __new__(cls, vector: VectorNumpy4D | np.ndarray[tuple[int, int] | tuple[int], FloatDType] = np.array((0., 0., 0., 0.), dtype=floating), /, proper: bool = False) -> Vector4float: ...
+
     # noinspection bad-return
-    def __new__(cls, x: VectorNumpy4D | np.ndarray | tuple[float, float, float] | float = 0.0, y: float = 0.0, z: float = 0.0, t: float = 0.0, /, proper: bool = False) -> Vector4float:
+    def __new__(cls, x: VectorNumpy4D | np.ndarray[tuple[int, int] | tuple[int], FloatDType] | tuple[FloatType, FloatType, FloatType] | FloatType = 0.0, y: FloatType = 0.0, z: FloatType = 0.0, t: FloatType = 0.0, /, proper: bool = False) -> Vector4float:
         """
         Creates a new :py:class:`Vector4float` instance with the given components.
 
@@ -621,20 +690,27 @@ class Vector4float(Vector4[*tuple[float, float, float, float]]):
         :param y: y-component.
         :param z: z-component.
         :param t: time-component.
-        :returns: :py:class:`Vector4float` === :py:class:`Vector4[float, float, float, float]`.
+        :returns: :py:class:`Vector4float` === :py:class:`Vector4[FloatType, FloatType, FloatType, FloatType]`.
         """
         return super().__new__(cls, x, y, z, t, proper=proper)
 
 
-# noinspection DuplicatedCode
-class Vector4float128(Vector4[*tuple[np.float128, np.float128, np.float128, np.float128]]):
+# noinspection DuplicatedCode,overloads
+class Vector4float128(Vector4[*tuple[float128, float128, float128, float128]]):
     """
     A 4-dimensional np.float128 vector class.
-    Equivalent to :py:class:`Vector4[np.float128, np.float128, np.float128, np.float128]`.
+    Equivalent to :py:class:`Vector4[float128, float128, float128, float128]`.
     """
 
+    @overload
+    def __new__(cls, x: float128 = float128(0.0), y: float128 = float128(0.0), z: float128 = float128(0.0), t: float128 = float128(0.0), /, proper: bool = False) -> Vector4float128: ...
+    @overload
+    def __new__(cls, values: tuple[float128, float128, float128, float128] = (float128(0.0), float128(0.0), float128(0.0), float128(0.0)), /, proper: bool = False) -> Vector4float128: ...
+    @overload
+    def __new__(cls, vector: VectorNumpy4D | np.ndarray[tuple[int, int] | tuple[int], FloatDType] = np.array((0., 0., 0., 0.), dtype=float128), /, proper: bool = False) -> Vector4float128: ...
+
     # noinspection bad-return
-    def __new__(cls, x: VectorNumpy4D | np.ndarray[tuple[int], np.dtype[np.float128 | np.float64]] | tuple[np.float128, np.float128, np.float128] | np.float128 | float = np.float128(0.0), y: np.float128 | float = np.float128(0.0), z: np.float128 | float = np.float128(0.0), t: np.float128 | float = np.float128(0.0), /, proper: bool = False) -> Vector4float128:
+    def __new__(cls, x: VectorNumpy4D | np.ndarray[tuple[int, int] | tuple[int], FloatDType] | tuple[FloatType, FloatType, FloatType] | FloatType = float128(0.0), y: FloatType = float128(0.0), z: FloatType = float128(0.0), t: FloatType = float128(0.0), /, proper: bool = False) -> Vector4float128:
         """
         Creates a new :py:class:`Vector4float128` instance with the given components.
 
@@ -643,39 +719,46 @@ class Vector4float128(Vector4[*tuple[np.float128, np.float128, np.float128, np.f
         :param y: y-component.
         :param z: z-component.
         :param t: time-component.
-        :returns: :py:class:`Vector4float128` === :py:class:`Vector4[np.float128, np.float128, np.float128, np.float128]`.
+        :returns: :py:class:`Vector4float128` === :py:class:`Vector4[float128, float128, float128, float128]`.
         """
-        if isinstance(x, float):
-            x = np.float128(x)
-            if isinstance(y, float): y = np.float128(y)
-            if isinstance(z, float): z = np.float128(z)
-            if isinstance(t, float): t = np.float128(t)
+        if not isinstance(x, float128):
+            x = float128(x)
+            if not isinstance(y, float128): y = float128(y)
+            if not isinstance(z, float128): z = float128(z)
+            if not isinstance(t, float128): t = float128(t)
         if isinstance(x, tuple):
-            _x0 = np.float128(x[0]) if isinstance(x[0], float) else x[0]
-            _x1 = np.float128(x[1]) if isinstance(x[1], float) else x[1]
-            _x2 = np.float128(x[2]) if isinstance(x[2], float) else x[2]
-            _x3 = np.float128(x[3]) if isinstance(x[3], float) else x[3]
+            _x0 = x[0] if isinstance(x[0], float128) else float128(x[0])
+            _x1 = x[1] if isinstance(x[1], float128) else float128(x[1])
+            _x2 = x[2] if isinstance(x[2], float128) else float128(x[2])
+            _x3 = x[3] if isinstance(x[3], float128) else float128(x[3])
             x = (_x0, _x1, _x2, _x3)
         if isinstance(x, np.ndarray):
             if x.dtype.fields:
                 new_dtype = []
                 for name in x.dtype.fields:  # type: ignore[pycharm:not-iterable]
-                    new_dtype.append((name, np.float128))
+                    new_dtype.append((name, float128))
                 x = x.astype(dtype=new_dtype, copy=False)
             else:
-                if not np.isdtype(x.dtype, np.float128):
-                    x = x.astype(dtype=np.float128, copy=False)
+                if not np.isdtype(x.dtype, float128):
+                    x = x.astype(dtype=float128, copy=False)
         return super().__new__(cls, x, y, z, t, proper=proper)
 
 
-# noinspection DuplicatedCode
-class Momentum2[Tpx: ScalarNumberType, Tpy: ScalarNumberType](MomentumNumpy2D):
+# noinspection DuplicatedCode,overloads
+class Momentum2[Tpx: ScalarType, Tpy: ScalarType](MomentumNumpy2D):
     """
     A 2-dimensional generic momentum vector class.
     """
 
+    @overload
+    def __new__(cls, px: Tpx, py: Tpy) -> Momentum2[Tpx, Tpy]: ...
+    @overload
+    def __new__(cls, values: tuple[Tpx, Tpy]) -> Momentum2[Tpx, Tpy]: ...
+    @overload
+    def __new__(cls, vector: MomentumNumpy2D | np.ndarray[tuple[int, int] | tuple[int], ScalarDType]) -> Momentum2[Tpx, Tpy]: ...
+
     # noinspection bad-return
-    def __new__(cls, px: MomentumNumpy2D | np.ndarray | tuple[Tpx, Tpy] | Tpx, py: Tpy | None = None) -> Momentum2[Tpx, Tpy]:
+    def __new__(cls, px: MomentumNumpy2D | np.ndarray[tuple[int, int] | tuple[int], ScalarDType] | tuple[Tpx, Tpy] | Tpx, py: Tpy | None = None) -> Momentum2[Tpx, Tpy]:
         """
         Creates a new generic :py:class:`Momentum3` instance with the given components.
         :param px: x-component
@@ -746,14 +829,21 @@ class Momentum2[Tpx: ScalarNumberType, Tpy: ScalarNumberType](MomentumNumpy2D):
         return self.x, self.y
 
 
-# noinspection DuplicatedCode
-class Momentum3[Tpx: ScalarNumberType, Tpy: ScalarNumberType, Tpz: ScalarNumberType](MomentumNumpy3D):
+# noinspection DuplicatedCode,overloads
+class Momentum3[Tpx: ScalarType, Tpy: ScalarType, Tpz: ScalarType](MomentumNumpy3D):
     """
     A 3-dimensional generic momentum vector class.
     """
 
+    @overload
+    def __new__(cls, px: Tpx, py: Tpy, pz: Tpz) -> Momentum3[Tpx, Tpy, Tpz]: ...
+    @overload
+    def __new__(cls, values: tuple[Tpx, Tpy, Tpz]) -> Momentum3[Tpx, Tpy, Tpz]: ...
+    @overload
+    def __new__(cls, vector: MomentumNumpy3D | np.ndarray[tuple[int, int] | tuple[int], ScalarDType]) -> Momentum3[Tpx, Tpy, Tpz]: ...
+
     # noinspection bad-return
-    def __new__(cls, px: MomentumNumpy3D | np.ndarray | tuple[Tpx, Tpy, Tpz] | Tpx, py: Tpy | None = None, pz: Tpz | None = None) -> Momentum3[Tpx, Tpy, Tpz]:
+    def __new__(cls, px: MomentumNumpy3D | np.ndarray[tuple[int, int] | tuple[int], ScalarDType] | tuple[Tpx, Tpy, Tpz] | Tpx, py: Tpy | None = None, pz: Tpz | None = None) -> Momentum3[Tpx, Tpy, Tpz]:
         """
         Creates a new generic :py:class:`Momentum3` instance with the given components.
         :param px: x-component
@@ -890,14 +980,21 @@ class Momentum3[Tpx: ScalarNumberType, Tpy: ScalarNumberType, Tpz: ScalarNumberT
         return self.x, self.y, self.z
 
 
-# noinspection DuplicatedCode,unresolved-references
-class Momentum4[Tpx: ScalarNumberType, Tpy: ScalarNumberType, Tpz: ScalarNumberType, Te: ScalarNumberType](MomentumNumpy4D):
+# noinspection DuplicatedCode,overloads,unresolved-references
+class Momentum4[Tpx: ScalarType, Tpy: ScalarType, Tpz: ScalarType, Te: ScalarType](MomentumNumpy4D):
     """
     A 4-dimensional generic momentum vector class.
     """
 
+    @overload
+    def __new__(cls, px: Tpx, py: Tpy, pz: Tpz, e: Te, /, proper: bool = False) -> Momentum4[Tpx, Tpy, Tpz, Te]: ...
+    @overload
+    def __new__(cls, values: tuple[Tpx, Tpy, Tpz, Te], /, proper: bool = False) -> Momentum4[Tpx, Tpy, Tpz, Te]: ...
+    @overload
+    def __new__(cls, vector: MomentumNumpy4D | np.ndarray[tuple[int, int] | tuple[int], ScalarDType], /, proper: bool = False) -> Momentum4[Tpx, Tpy, Tpz, Te]: ...
+
     # noinspection bad-return
-    def __new__(cls, px: VectorNumpy4D | np.ndarray | tuple[Tpx, Tpy, Tpz, Te] | Tpx, py: Tpy, pz: Tpz, e: Te, /, proper: bool = False) -> Vector4[Tpx, Tpy, Tpz, Te]:
+    def __new__(cls, px: VectorNumpy4D | np.ndarray[tuple[int, int] | tuple[int], ScalarDType] | tuple[Tpx, Tpy, Tpz, Te] | Tpx, py: Tpy, pz: Tpz, e: Te, /, proper: bool = False) -> Vector4[Tpx, Tpy, Tpz, Te]:
         """
         | Creates a new generic :py:class:`Momentum4` instance with the given components.
         | --------------------------------------------------------------------------------------------------------------
@@ -1135,15 +1232,22 @@ class Momentum4[Tpx: ScalarNumberType, Tpy: ScalarNumberType, Tpz: ScalarNumberT
         return self.x, self.y, self.z
 
 
-# noinspection DuplicatedCode
-class Momentum4float(Momentum4[*tuple[float, float, float, float]]):
+# noinspection DuplicatedCode,overloads
+class Momentum4float(Momentum4[*tuple[FloatType, FloatType, FloatType, FloatType]]):
     """
     A 4-dimensional float momentum vector class.
     Equivalent to :py:class:`Momentum4[float, float, float, float]`.
     """
 
+    @overload
+    def __new__(cls, px: FloatType = 0.0, py: FloatType = 0.0, pz: FloatType = 0.0, e: FloatType = 0.0, /, proper: bool = False) -> Momentum4float: ...
+    @overload
+    def __new__(cls, values: tuple[FloatType, FloatType, FloatType, FloatType] = (0.0, 0.0, 0.0, 0.0), /, proper: bool = False) -> Momentum4float: ...
+    @overload
+    def __new__(cls, vector: MomentumNumpy4D | np.ndarray[tuple[int, int] | tuple[int], FloatDType] = np.array((0., 0., 0., 0.), dtype=floating), /, proper: bool = False) -> Momentum4float: ...
+
     # noinspection bad-return
-    def __new__(cls, px: MomentumNumpy4D | np.ndarray | tuple[float, float, float] | float = 0.0, py: float = 0.0, pz: float = 0.0, e: float = 0.0, /, proper: bool = False) -> Momentum4float:
+    def __new__(cls, px: MomentumNumpy4D | np.ndarray[tuple[int, int] | tuple[int], FloatDType] | tuple[FloatType, FloatType, FloatType] | FloatType = 0.0, py: FloatType = 0.0, pz: FloatType = 0.0, e: FloatType = 0.0, /, proper: bool = False) -> Momentum4float:
         """
         Creates a new :py:class:`Momentum4float` instance with the given components.
 
@@ -1157,15 +1261,22 @@ class Momentum4float(Momentum4[*tuple[float, float, float, float]]):
         return super().__new__(cls, px, py, pz, e, proper=proper)
 
 
-# noinspection DuplicatedCode
-class Momentum4float128(Momentum4[*tuple[np.float128, np.float128, np.float128, np.float128]]):
+# noinspection DuplicatedCode,overloads
+class Momentum4float128(Momentum4[*tuple[float128, float128, float128, float128]]):
     """
     A 4-dimensional float momentum vector class.
-    Equivalent to :py:class:`Momentum4[np.float128, np.float128, np.float128, np.float128]`.
+    Equivalent to :py:class:`Momentum4[float128, float128, float128, float128]`.
     """
 
+    @overload
+    def __new__(cls, px: FloatType = float128(0.0), py: FloatType = float128(0.0), pz: FloatType = float128(0.0), e: FloatType = float128(0.0), /, proper: bool = False) -> Momentum4float128: ...
+    @overload
+    def __new__(cls, values: tuple[FloatType, FloatType, FloatType, FloatType] = (float128(0.0), float128(0.0), float128(0.0), float128(0.0)), /, proper: bool = False) -> Momentum4float128: ...
+    @overload
+    def __new__(cls, vector: MomentumNumpy4D | np.ndarray[tuple[int, int] | tuple[int], FloatDType] = np.array((0., 0., 0., 0.), dtype=float128), /, proper: bool = False) -> Momentum4float128: ...
+
     # noinspection bad-return
-    def __new__(cls, px: MomentumNumpy4D | np.ndarray[tuple[int], np.dtype[np.float128  | np.float64]] | tuple[np.float128, np.float128, np.float128] | np.float128 = np.float128(0.0), py: np.float128 = np.float128(0.0), pz: np.float128 = np.float128(0.0), e: np.float128 = np.float128(0.0), /, proper: bool = False) -> Momentum4float128:
+    def __new__(cls, px: MomentumNumpy4D | np.ndarray[tuple[int, int] | tuple[int], FloatDType] | tuple[FloatType, FloatType, FloatType] | FloatType = float128(0.0), py: FloatType = float128(0.0), pz: FloatType = float128(0.0), e: FloatType = float128(0.0), /, proper: bool = False) -> Momentum4float128:
         """
         Creates a new :py:class:`Momentum4float128` instance with the given components.
 
@@ -1174,26 +1285,26 @@ class Momentum4float128(Momentum4[*tuple[np.float128, np.float128, np.float128, 
         :param py: y-component.
         :param pz: z-component.
         :param e: time-component.
-        :returns: :py:class:`Momentum4float128` === :py:class:`Momentum4[np.float128, np.float128, np.float128, np.float128]`.
+        :returns: :py:class:`Momentum4float128` === :py:class:`Momentum4[float128, float128, float128, float128]`.
         """
-        if isinstance(px, float):
-            px = np.float128(px)
-            if isinstance(py, float): py = np.float128(py)
-            if isinstance(pz, float): pz = np.float128(pz)
-            if isinstance(e, float): e = np.float128(e)
+        if not isinstance(px, float128):
+            px = float128(px)
+            if not isinstance(py, float128): py = float128(py)
+            if not isinstance(pz, float128): pz = float128(pz)
+            if not isinstance(e, float128): e = float128(e)
         if isinstance(px, tuple):
-            _px0 = np.float128(px[0]) if isinstance(px[0], float) else px[0]
-            _px1 = np.float128(px[1]) if isinstance(px[1], float) else px[1]
-            _px2 = np.float128(px[2]) if isinstance(px[2], float) else px[2]
-            _px3 = np.float128(px[3]) if isinstance(px[3], float) else px[3]
+            _px0 = px[0] if isinstance(px[0], float128) else float128(px[0])
+            _px1 = px[1] if isinstance(px[1], float128) else float128(px[1])
+            _px2 = px[2] if isinstance(px[2], float128) else float128(px[2])
+            _px3 = px[3] if isinstance(px[3], float128) else float128(px[3])
             px = (_px0, _px1, _px2, _px3)
         if isinstance(px, np.ndarray):
             if px.dtype.fields:
                 new_dtype = []
                 for name in px.dtype.fields:  # type: ignore[pycharm:not-iterable]
-                    new_dtype.append((name, np.float128))
+                    new_dtype.append((name, float128))
                 px = px.astype(dtype=new_dtype, copy=False)
             else:
-                if not np.isdtype(px.dtype, np.float128):
-                    px = px.astype(dtype=np.float128, copy=False)
+                if not np.isdtype(px.dtype, float128):
+                    px = px.astype(dtype=float128, copy=False)
         return super().__new__(cls, px, py, pz, e, proper=proper)
