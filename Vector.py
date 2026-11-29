@@ -326,14 +326,24 @@ class Vector3float128(Vector3[*tuple[np.float128, np.float128, np.float128]]):
         :param z: z-component.
         :returns: :py:class:`Vector3float128` === :py:class:`Vector3[np.float128, np.float128, np.float128]`.
         """
-        if isinstance(x, float): x = np.float128(x)
-        if isinstance(y, float): y = np.float128(x)
-        if isinstance(z, float): z = np.float128(x)
+        if isinstance(x, float):
+            x = np.float128(x)
+            if isinstance(y, float): y = np.float128(y)
+            if isinstance(z, float): z = np.float128(z)
         if isinstance(x, tuple):
             _x0 = np.float128(x[0]) if isinstance(x[0], float) else x[0]
             _x1 = np.float128(x[1]) if isinstance(x[1], float) else x[1]
             _x2 = np.float128(x[2]) if isinstance(x[2], float) else x[2]
             x = (_x0, _x1, _x2)
+        if isinstance(x, np.ndarray):
+            if x.dtype.fields:
+                new_dtype = []
+                for name in x.dtype.fields:
+                    new_dtype.append((name, np.float128))
+                x = x.astype(dtype=new_dtype, copy=False)
+            else:
+                if not np.isdtype(x.dtype, np.float128):
+                    x = x.astype(dtype=np.float128, copy=False)
         return super().__new__(cls, x, y, z)
 
 
@@ -629,10 +639,26 @@ class Vector4float128(Vector4[*tuple[np.float128, np.float128, np.float128, np.f
         :param t: time-component.
         :returns: :py:class:`Vector4float128` === :py:class:`Vector4[np.float128, np.float128, np.float128, np.float128]`.
         """
-        if isinstance(x, float): x = np.float128(x)
-        if isinstance(y, float): y = np.float128(x)
-        if isinstance(z, float): z = np.float128(x)
-        if isinstance(t, float): t = np.float128(x)
+        if isinstance(x, float):
+            x = np.float128(x)
+            if isinstance(y, float): y = np.float128(y)
+            if isinstance(z, float): z = np.float128(z)
+            if isinstance(t, float): t = np.float128(t)
+        if isinstance(x, tuple):
+            _x0 = np.float128(x[0]) if isinstance(x[0], float) else x[0]
+            _x1 = np.float128(x[1]) if isinstance(x[1], float) else x[1]
+            _x2 = np.float128(x[2]) if isinstance(x[2], float) else x[2]
+            _x3 = np.float128(x[3]) if isinstance(x[3], float) else x[3]
+            x = (_x0, _x1, _x2, _x3)
+        if isinstance(x, np.ndarray):
+            if x.dtype.fields:
+                new_dtype = []
+                for name in x.dtype.fields:
+                    new_dtype.append((name, np.float128))
+                x = x.astype(dtype=new_dtype, copy=False)
+            else:
+                if not np.isdtype(x.dtype, np.float128):
+                    x = x.astype(dtype=np.float128, copy=False)
         return super().__new__(cls, x, y, z, t, proper=proper)
 
 
