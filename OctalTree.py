@@ -180,7 +180,6 @@ class OctalTree:
         else:
             self.__grow__(points)
 
-        # pyrefly: ignore[bad-argument-type]
         if not (self.min_point.isclose(old_min_point) and self.max_point.isclose(old_max_point)):
             self.world_width = self.min_point, self.max_point
             self.root.world_range = self.world_range

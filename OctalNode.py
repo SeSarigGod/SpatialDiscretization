@@ -39,7 +39,6 @@ class OctalNode:
 
     @classmethod
     def to_id(cls, position: octal_pos_tuple) -> Literal[0, 1, 2, 3, 4, 5, 6, 7, 8]:
-        # pyrefly: ignore[bad-return]
         return OctalNode.tuple_to_id[position]
 
     @property
@@ -80,7 +79,6 @@ class OctalNode:
 
     @relative_pos_tuple.setter
     def relative_pos_tuple(self, position: octal_pos_tuple) -> None:
-        # pyrefly: ignore[bad-assignment]
         self._rel_pos: octal_pos_id = OctalNode.tuple_to_id[position]
 
     @property
