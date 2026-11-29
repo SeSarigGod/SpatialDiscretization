@@ -1,4 +1,4 @@
 [project]
-name = "spatialdiscretization"
+name = "SpatialDiscretization"
 version = "0.1.0"
 dependencies = ["typing", "numpy", "vector"]
