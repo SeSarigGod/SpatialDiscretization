@@ -1,7 +1,6 @@
 from typing import Literal, ClassVar, Any
 import numpy as np
-
-from Vector import Vector3float128
+from utils.Vector import Vector3float128
 
 type octal_pos_binary = Literal[-1, 1]
 type octal_pos_none = Literal[0]
@@ -185,20 +184,5 @@ class OctalNode:
         if self.leaf: cats.append("leaf")
         return f"OctalNode{f'[{', '.join(cats)}]' if cats else ''}({f"depth={self.depth}, relative_position={self.relative_pos_tuple}, " if not self.root else ''}world_position={self.world_position}, world_range={self.world_range})"
 
-
-def __str__(self) -> str:
+    def __str__(self) -> str:
         return self.__repr__()
-
-
-if __name__ == "__main__":
-    test_parent = OctalNode()
-    test_child = OctalNode()
-    print(f"Child Depth: {test_child.depth}")
-    test_child.parent = test_parent
-    print(f"Child Depth: {test_child.depth}")
-    test_child.parent = None
-    print(f"Child Depth: {test_child.depth}")
-    test_parent.children = [test_child]
-    print(f"Child Depth: {test_child.depth}")
-    test_parent.children = []
-    print(f"Child Depth: {test_child.depth}")

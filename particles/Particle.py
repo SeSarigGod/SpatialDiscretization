@@ -1,6 +1,6 @@
 from typing import ClassVar, Final
 import numpy as np
-from Vector import Vector4float128, Momentum4float128
+from utils.Vector import Vector4float128, Momentum4float128
 
 
 class Particle:
@@ -155,5 +155,5 @@ class Ion(Particle):
 if __name__ == "__main__":
     test_electron = Electron()
     print(test_electron)
-    new_momentum = Momentum4float128(test_electron.momentum.boost(Momentum4float128(np.float128(0.), np.float128(0.), np.float128(1.), np.float128(0.6), True)))
+    new_momentum = Momentum4float128(test_electron.momentum.boost(Momentum4float128(0, 0., 1., 0.6, True)))
     print(new_momentum)
